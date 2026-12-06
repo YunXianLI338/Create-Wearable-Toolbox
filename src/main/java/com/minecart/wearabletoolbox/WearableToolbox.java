@@ -44,6 +44,7 @@ public class WearableToolbox {
     public WearableToolbox() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, WearableToolboxCommonConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, WearableToolboxConfig.SPEC);
         }
