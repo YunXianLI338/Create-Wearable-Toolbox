@@ -67,6 +67,23 @@ public final class WearableToolboxBindings {
                 .contains(String.valueOf(hotbarSlot));
     }
 
+    /**
+     * 解析某个快捷栏槽位实际绑定的工具箱；来源可以是胸甲栏、Curios body 或物品栏。
+     * 绑定条目缺失、工具箱已移走或 UUID 不匹配时返回 {@code null}。
+     */
+    public static EquippedToolbox boundToolbox(Player player, int hotbarSlot) {
+        CompoundTag root = player.getPersistentData().getCompound(DATA_KEY);
+        String key = String.valueOf(hotbarSlot);
+        if (!root.contains(key)) {
+            return null;
+        }
+        EquippedToolbox source = EquippedToolbox.find(player, entryCurio(root, key), entryInventory(root, key));
+        if (source == null) {
+            return null;
+        }
+        return source;
+    }
+
     private static void saveRoot(ServerPlayer player, CompoundTag root) {
         if (root.isEmpty()) {
             player.getPersistentData().remove(DATA_KEY);
