@@ -16,8 +16,8 @@ public final class ToolboxSlotRegistration {
     }
 
     /**
-     * Curios 的 ISlotHelper 在 ServerAboutToStartEvent 才创建，客户端也在数据包加载前就需要槽位类型；
-     * 因此这里用 Curios 的官方 InterModComms 注册，和内置槽位数据一样在 InterModProcessEvent 生效。
+     * Curios creates its slot helper later than common setup, so use its official
+     * InterModComms entry point. It is processed together with Curios' own slot data.
      */
     @SubscribeEvent
     public static void commonSetup(FMLCommonSetupEvent event) {

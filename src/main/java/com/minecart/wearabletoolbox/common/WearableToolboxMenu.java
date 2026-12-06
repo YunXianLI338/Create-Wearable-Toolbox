@@ -136,7 +136,11 @@ public class WearableToolboxMenu extends ToolboxMenu {
 
         ItemStack stack = equipped.stack();
         ToolboxStorage.ensureId(stack);
-        EquippedToolbox.set(player, equipped.curioSlot(), equipped.inventorySlot(), stack);
+        if (equipped.inventorySlot() < 0) {
+            EquippedToolbox.set(player, equipped.curioSlot(), equipped.inventorySlot(), stack);
+        } else {
+            player.getInventory().setChanged();
+        }
 
         NetworkHooks.openScreen(
                 serverPlayer,
@@ -218,7 +222,11 @@ public class WearableToolboxMenu extends ToolboxMenu {
     private void writeToEquipped(ToolboxBlockEntity contentHolder, ItemStack stack) {
         ToolboxStorage.writeInventory(stack, ToolboxStorage.inventoryOf(contentHolder));
         ToolboxStorage.ensureId(stack);
-        EquippedToolbox.set(player, curioSlot, inventorySlot, stack);
+        if (inventorySlot < 0) {
+            EquippedToolbox.set(player, curioSlot, inventorySlot, stack);
+        } else {
+            player.getInventory().setChanged();
+        }
         if (player instanceof ServerPlayer serverPlayer) {
             WearableToolboxBindings.syncToolbox(serverPlayer, curioSlot, inventorySlot, stack);
         }
