@@ -2,12 +2,20 @@
 
 [中文](CHANGELOG.md)
 
+> **Item duplication warning: versions 0.1.8–0.1.10 can duplicate a toolbox when binding or taking items from a toolbox held in the inventory through the radial menu. Update to 0.1.11 as soon as possible.**
+
 ## 0.1.11 — 2026-12-06
 
 ### Added
 
 - Added a dedicated Curios "toolbox" slot for the toolbox.
 - Added an "Enable Toolbox Slot" config option, enabled by default.
+
+### Fixed
+
+- Fixed the first attempt to take items from a toolbox held in the inventory failing and a duplicate toolbox appearing on the next attempt.
+- When the main inventory is full, the held toolbox is placed in an empty hotbar slot; it only refuses to bind when the hotbar is also full.
+- **Item duplication warning: versions 0.1.8–0.1.10 can duplicate a toolbox when binding or taking items from a toolbox held in the inventory through the radial menu. Update to 0.1.11 as soon as possible.**
 
 ## 0.1.10 — 2026-11-23
 

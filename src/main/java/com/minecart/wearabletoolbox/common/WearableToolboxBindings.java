@@ -159,6 +159,20 @@ public final class WearableToolboxBindings {
         syncData(player);
     }
 
+    private static int freeSlot(Player player, int selectedHotbar) {
+        for (int slot = 9; slot < Inventory.INVENTORY_SIZE; slot++) {
+            if (player.getInventory().getItem(slot).isEmpty()) {
+                return slot;
+            }
+        }
+        for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
+            if (slot != selectedHotbar && player.getInventory().getItem(slot).isEmpty()) {
+                return slot;
+            }
+        }
+        return -1;
+    }
+
     /**
      * 绑定一个隔间到快捷栏。手上物品与目标过滤器不匹配时先收进工具箱，之后由 tick 补充/回收。
      */
@@ -211,6 +225,24 @@ public final class WearableToolboxBindings {
         // 先把它收进工具箱，否则下一次 tick 会因为“快捷栏物品与过滤器不匹配”直接解绑。
         ItemStack hand = player.getInventory().getItem(hotbarSlot);
         ItemStack filter = filters.get(compartment);
+
+        // 手持着的就是当前工具箱本身：不能把它塞回背包后再把原栈写回手，
+        // 否则同一件工具箱会同时存在于手和背包（刷物品）。这里显式挪到一个空背包格，
+        // 并把绑定来源改成新格位，随后 target 物品才能正常补到手。
+        if (equipped.inventorySlot() == hotbarSlot
+                && ToolboxItems.isToolbox(hand)
+                && ItemStack.matches(hand, toolbox)) {
+            int free = freeSlot(player, hotbarSlot);
+            if (free < 0) {
+                return;
+            }
+            player.getInventory().setItem(free, toolbox);
+            player.getInventory().setItem(hotbarSlot, ItemStack.EMPTY);
+            player.getInventory().setChanged();
+            equipped = new EquippedToolbox(toolbox, -1, free);
+            hand = ItemStack.EMPTY;
+        }
+
         if (!hand.isEmpty() && !ToolboxInventory.canItemsShareCompartment(hand, filter)) {
             ItemStack toInsert = hand.copy();
             ItemStack[] remainder = {toInsert};

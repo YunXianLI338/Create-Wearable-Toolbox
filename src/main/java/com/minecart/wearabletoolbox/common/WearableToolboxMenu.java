@@ -136,7 +136,13 @@ public class WearableToolboxMenu extends ToolboxMenu {
         ItemStack stack = source.stack();
         if (!stack.has(AllDataComponents.TOOLBOX_UUID)) {
             stack.set(AllDataComponents.TOOLBOX_UUID, UUID.randomUUID());
-            EquippedToolbox.set(player, source.curioSlot(), source.inventorySlot(), stack);
+            if (source.inventorySlot() >= 0) {
+                // 物品栏来源的 stack 就是栏位里的活对象，改组件即可；再 setItem 一次会让客户端
+                // 在界面打开期间收到一次多余的槽位替换，出现“拿一次失败、第二次多一个工具箱”。
+                player.getInventory().setChanged();
+            } else {
+                EquippedToolbox.set(player, source.curioSlot(), source.inventorySlot(), stack);
+            }
         }
 
         int curioSlot = source.curioSlot();
@@ -238,8 +244,12 @@ public class WearableToolboxMenu extends ToolboxMenu {
         if (!stack.has(AllDataComponents.TOOLBOX_UUID)) {
             stack.set(AllDataComponents.TOOLBOX_UUID, UUID.randomUUID());
         }
-        if (curioSlot >= 0 || inventorySlot >= 0) {
+        if (curioSlot >= 0) {
             setSourceStack(player, stack);
+        } else if (inventorySlot >= 0) {
+            // 物品栏来源直接改活 stack 的组件即可，不再覆盖栏位；覆盖会在界面打开期间
+            // 触发一次多余的客户端槽位替换，表现为第一次拿取失败、第二次出现两个工具箱。
+            player.getInventory().setChanged();
         } else {
             player.setItemSlot(EquipmentSlot.CHEST, stack);
         }
