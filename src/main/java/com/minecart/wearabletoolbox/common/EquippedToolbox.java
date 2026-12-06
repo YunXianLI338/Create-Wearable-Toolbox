@@ -22,6 +22,8 @@ import java.util.List;
  */
 public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot) {
     public static final String CURIO_SLOT = "body";
+    public static final String TOOLBOX_SLOT = "toolbox";
+    public static final int TOOLBOX_OFFSET = 100;
 
     public EquippedToolbox(ItemStack stack, int curioSlot) {
         this(stack, curioSlot, -1);
@@ -39,7 +41,13 @@ public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot)
      * 工具箱在当前槽位上是否应渲染模型。物品栏中的工具箱不渲染在玩家身上。
      */
     public boolean isVisibleOn(Player player) {
-        return !isInventory() && (!isCurio() || CuriosCompat.isBodySlotVisible(player, curioSlot));
+        if (isInventory()) {
+            return false;
+        }
+        if (curioSlot >= TOOLBOX_OFFSET) {
+            return CuriosCompat.isCurioSlotVisible(player, TOOLBOX_SLOT, curioSlot - TOOLBOX_OFFSET);
+        }
+        return !isCurio() || CuriosCompat.isBodySlotVisible(player, curioSlot);
     }
 
     /**
@@ -49,6 +57,11 @@ public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot)
     @Nullable
     public static EquippedToolbox findForRender(Player player) {
         if (ModList.get().isLoaded("curios")) {
+            for (EquippedToolbox curio : CuriosCompat.findAllCurios(player, TOOLBOX_SLOT, TOOLBOX_OFFSET)) {
+                if (curio.isVisibleOn(player)) {
+                    return curio;
+                }
+            }
             for (EquippedToolbox curio : CuriosCompat.findAllBodies(player)) {
                 if (curio.isVisibleOn(player)) {
                     return curio;
@@ -92,6 +105,11 @@ public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot)
             ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
             return ToolboxItems.isToolbox(chest) ? new EquippedToolbox(chest, -1) : null;
         }
+        if (curioSlot >= TOOLBOX_OFFSET) {
+            return ModList.get().isLoaded("curios")
+                    ? CuriosCompat.findCurioAt(player, TOOLBOX_SLOT, curioSlot - TOOLBOX_OFFSET, TOOLBOX_OFFSET)
+                    : null;
+        }
         if (ModList.get().isLoaded("curios")) {
             return CuriosCompat.findBodyAt(player, curioSlot);
         }
@@ -109,6 +127,7 @@ public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot)
         }
         if (ModList.get().isLoaded("curios")) {
             result.addAll(CuriosCompat.findAllBodies(player));
+            result.addAll(CuriosCompat.findAllCurios(player, TOOLBOX_SLOT, TOOLBOX_OFFSET));
         }
         return result;
     }
@@ -138,6 +157,8 @@ public record EquippedToolbox(ItemStack stack, int curioSlot, int inventorySlot)
     public static void set(Player player, int curioSlot, int inventorySlot, ItemStack stack) {
         if (inventorySlot >= 0) {
             player.getInventory().setItem(inventorySlot, stack);
+        } else if (curioSlot >= TOOLBOX_OFFSET) {
+            CuriosCompat.setCurio(player, TOOLBOX_SLOT, curioSlot - TOOLBOX_OFFSET, stack);
         } else if (curioSlot >= 0) {
             CuriosCompat.setBody(player, curioSlot, stack);
         } else {

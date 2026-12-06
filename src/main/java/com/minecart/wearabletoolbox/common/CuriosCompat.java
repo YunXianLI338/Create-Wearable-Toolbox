@@ -35,12 +35,16 @@ final class CuriosCompat {
     }
 
     static List<EquippedToolbox> findAllBodies(Player player) {
+        return findAllCurios(player, EquippedToolbox.CURIO_SLOT, 0);
+    }
+
+    static List<EquippedToolbox> findAllCurios(Player player, String slotId, int offset) {
         List<EquippedToolbox> result = new ArrayList<>();
         Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
         if (curios.isEmpty()) {
             return result;
         }
-        Optional<ICurioStacksHandler> handler = curios.get().getStacksHandler(EquippedToolbox.CURIO_SLOT);
+        Optional<ICurioStacksHandler> handler = curios.get().getStacksHandler(slotId);
         if (handler.isEmpty()) {
             return result;
         }
@@ -49,10 +53,57 @@ final class CuriosCompat {
         for (int slot = 0; slot < stacks.getSlots(); slot++) {
             ItemStack stack = stacks.getStackInSlot(slot);
             if (ToolboxItems.isToolbox(stack)) {
-                result.add(new EquippedToolbox(stack, slot));
+                result.add(new EquippedToolbox(stack, offset + slot));
             }
         }
         return result;
+    }
+
+    @Nullable
+    static EquippedToolbox findCurioAt(Player player, String slotId, int slot, int offset) {
+        ItemStack stack = getCurio(player, slotId, slot);
+        return ToolboxItems.isToolbox(stack) ? new EquippedToolbox(stack, offset + slot) : null;
+    }
+
+    static void setCurio(Player player, String slotId, int slot, ItemStack stack) {
+        Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
+        if (curios.isEmpty()) {
+            return;
+        }
+        Optional<ICurioStacksHandler> handler = curios.get().getStacksHandler(slotId);
+        if (handler.isEmpty()) {
+            return;
+        }
+        IDynamicStackHandler stacks = handler.get().getStacks();
+        if (slot >= 0 && slot < stacks.getSlots()) {
+            stacks.setStackInSlot(slot, stack);
+        }
+    }
+
+    static ItemStack getCurio(Player player, String slotId, int slot) {
+        Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
+        if (curios.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        Optional<ICurioStacksHandler> handler = curios.get().getStacksHandler(slotId);
+        if (handler.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        IDynamicStackHandler stacks = handler.get().getStacks();
+        return slot >= 0 && slot < stacks.getSlots() ? stacks.getStackInSlot(slot) : ItemStack.EMPTY;
+    }
+
+    static boolean isCurioSlotVisible(Player player, String slotId, int slot) {
+        Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
+        if (curios.isEmpty()) {
+            return true;
+        }
+        Optional<ICurioStacksHandler> handler = curios.get().getStacksHandler(slotId);
+        if (handler.isEmpty()) {
+            return true;
+        }
+        var renders = handler.get().getRenders();
+        return renders.size() <= slot || renders.get(slot);
     }
 
     static void setBody(Player player, int slot, ItemStack stack) {

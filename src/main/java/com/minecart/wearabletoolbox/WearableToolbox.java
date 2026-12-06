@@ -48,6 +48,7 @@ public class WearableToolbox {
             MENUS.register("toolbox", () -> IMenuTypeExtension.create(WearableToolboxMenu::new));
 
     public WearableToolbox(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, WearableToolboxCommonConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modContainer.registerConfig(ModConfig.Type.CLIENT, WearableToolboxConfig.SPEC);
         }

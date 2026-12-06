@@ -1,6 +1,7 @@
 package com.minecart.wearabletoolbox.client;
 
 import com.minecart.wearabletoolbox.WearableToolbox;
+import com.minecart.wearabletoolbox.WearableToolboxCommonConfig;
 import com.minecart.wearabletoolbox.common.ToolboxItems;
 import com.simibubi.create.AllKeys;
 import net.minecraft.ChatFormatting;
@@ -8,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
@@ -32,7 +34,11 @@ public final class WearableToolboxClientTooltips {
         Component altKey = AllKeys.TOOLBELT.getKeybind().getTranslatedKeyMessage();
         Component shiftKey = Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage();
 
-        event.getToolTip().add(Component.translatable("tooltip.wearable_toolbox.equip")
+        boolean toolboxSlot = ModList.get().isLoaded("curios")
+                && WearableToolboxCommonConfig.toolboxSlotEnabled();
+        event.getToolTip().add(Component.translatable(toolboxSlot
+                        ? "tooltip.wearable_toolbox.equip_with_slot"
+                        : "tooltip.wearable_toolbox.equip")
                 .withStyle(ChatFormatting.GRAY));
         event.getToolTip().add(Component.translatable("tooltip.wearable_toolbox.open", openKey)
                 .withStyle(ChatFormatting.DARK_GRAY));

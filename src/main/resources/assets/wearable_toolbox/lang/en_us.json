@@ -2,6 +2,8 @@
   "key.categories.wearable_toolbox": "Wearable Toolbox",
   "key.wearable_toolbox.open": "Open Toolbox",
   "tooltip.wearable_toolbox.equip": "Can be equipped in the chest armor or body curio slot",
+  "tooltip.wearable_toolbox.equip_with_slot": "Can be equipped in the chest armor, body curio, or toolbox curio slot",
+  "curios.identifier.toolbox": "Toolbox",
   "tooltip.wearable_toolbox.open": "Press %s to open",
   "tooltip.wearable_toolbox.alt": "Hold %s to use the toolbox",
   "tooltip.wearable_toolbox.quick_equip": "%s + left-click to equip",
@@ -16,6 +18,8 @@
   "wearable_toolbox.configuration.物品栏内工具箱快捷打开.tooltip": "Whether toolboxes in the inventory can also be opened with the shortcut. If several are available, a selection screen opens first.",
   "wearable_toolbox.configuration.工具箱优先级": "Toolbox Priority",
   "wearable_toolbox.configuration.工具箱优先级.tooltip": "Equal: wearable and nearby placed toolboxes appear in the toolbox selection first; Wearable: only the worn toolbox opens; Placed: nearby placed toolboxes take priority.",
+  "wearable_toolbox.configuration.启用工具箱饰品栏": "Enable Toolbox Curio Slot",
+  "wearable_toolbox.configuration.启用工具箱饰品栏.tooltip": "Whether the Curios \"toolbox\" slot is enabled. Requires a game or server restart.",
   "wearable_toolbox.config.toolbox_priority.equal": "Equal",
   "wearable_toolbox.config.toolbox_priority.wearable": "Wearable First",
   "wearable_toolbox.config.toolbox_priority.placed": "Placed First"

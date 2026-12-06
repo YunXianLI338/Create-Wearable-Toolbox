@@ -2,6 +2,13 @@
 
 [中文](CHANGELOG.md)
 
+## 0.1.11 — 2026-12-06
+
+### Added
+
+- Added a dedicated Curios "toolbox" slot for the toolbox.
+- Added an "Enable Toolbox Slot" config option, enabled by default.
+
 ## 0.1.10 — 2026-11-23
 
 ### Fixed

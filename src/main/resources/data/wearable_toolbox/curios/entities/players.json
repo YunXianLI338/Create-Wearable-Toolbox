@@ -1,8 +1,9 @@
-﻿{
+{
   "entities": [
     "minecraft:player"
   ],
   "slots": [
-    "body"
+    "body",
+    "toolbox"
   ]
 }

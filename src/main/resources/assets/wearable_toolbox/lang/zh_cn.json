@@ -2,6 +2,8 @@
   "key.categories.wearable_toolbox": "可穿戴的工具箱",
   "key.wearable_toolbox.open": "打开工具箱",
   "tooltip.wearable_toolbox.equip": "可装备在胸甲栏或胸饰栏",
+  "tooltip.wearable_toolbox.equip_with_slot": "可装备在胸甲栏, 胸饰栏或者工具箱饰品栏",
+  "curios.identifier.toolbox": "工具箱",
   "tooltip.wearable_toolbox.open": "按 %s 键打开",
   "tooltip.wearable_toolbox.alt": "按住 %s 使用工具箱",
   "tooltip.wearable_toolbox.quick_equip": "%s + 左键快速穿戴",
@@ -16,6 +18,8 @@
   "wearable_toolbox.configuration.物品栏内工具箱快捷打开.tooltip": "允许物品栏中未穿戴的工具箱也用快捷键打开；有多个时先显示选择界面。",
   "wearable_toolbox.configuration.工具箱优先级": "工具箱优先级",
   "wearable_toolbox.configuration.工具箱优先级.tooltip": "平级：穿戴版与周围放置版一起出现在选择界面；穿戴工具箱优先：只打开穿戴版；放置工具箱优先：周围有放置版时只打开放置版。",
+  "wearable_toolbox.configuration.启用工具箱饰品栏": "启用工具箱饰品栏",
+  "wearable_toolbox.configuration.启用工具箱饰品栏.tooltip": "是否启用 Curios 的“工具箱”饰品栏；关闭后需要重启游戏或服务器。",
   "wearable_toolbox.config.toolbox_priority.equal": "平级",
   "wearable_toolbox.config.toolbox_priority.wearable": "穿戴工具箱优先",
   "wearable_toolbox.config.toolbox_priority.placed": "放置工具箱优先"
