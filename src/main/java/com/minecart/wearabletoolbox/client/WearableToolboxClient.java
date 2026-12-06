@@ -146,10 +146,6 @@ public final class WearableToolboxClient {
                 || minecraft.gameMode.getPlayerMode() == GameType.SPECTATOR) {
             return;
         }
-        if (EquippedToolbox.find(player) == null) {
-            return;
-        }
-
         CompoundTag root = player.getPersistentData().getCompound(WearableToolboxBindings.DATA_KEY);
         if (root.isEmpty()) {
             return;
@@ -161,7 +157,8 @@ public final class WearableToolboxClient {
         RenderSystem.enableDepthTest();
         poseStack.pushPose();
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
-            if (!root.contains(String.valueOf(slot))) {
+            if (!root.contains(String.valueOf(slot))
+                    || WearableToolboxBindings.boundToolbox(player, slot) == null) {
                 continue;
             }
             boolean selected = player.getInventory().selected == slot;

@@ -271,9 +271,9 @@ public class WearableToolboxMenu extends ToolboxMenu {
         }
 
         // 径向菜单没有 containerMenu，依次操作所有可用的穿戴版工具箱。
-        List<EquippedToolbox> boxes = WearableToolboxConfig.inventoryToolboxes()
-                ? EquippedToolbox.findAllIncludingInventory(player)
-                : EquippedToolbox.findAll(player);
+        // 物品栏工具箱是否可打开是客户端配置；服务端不能据此排除它们，否则客户端
+        // 用物品栏工具箱打开菜单后点“收回”会变成空操作。
+        List<EquippedToolbox> boxes = EquippedToolbox.findAllIncludingInventory(player);
         if (boxes.isEmpty()) {
             return;
         }

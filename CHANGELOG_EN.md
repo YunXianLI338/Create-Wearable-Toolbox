@@ -2,6 +2,14 @@
 
 [中文](CHANGELOG.md)
 
+## 0.1.10 — 2026-11-23
+
+### Fixed
+
+- Fixed bound hotbar slots not showing the brass border when a toolbox was opened from the inventory.
+- Fixed "deposit to toolbox" doing nothing for some players on servers.
+- Fixed the dedicated server reading a client config, which spammed the log and caused server lag.
+
 ## 0.1.9 — 2026-11-13
 
 ### Added
